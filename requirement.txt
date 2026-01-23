@@ -1,0 +1,17 @@
+numpy>=1.24.0
+torch>=2.0.0
+torchvision>=0.15.0
+timm>=0.9.0
+ultralytics>=8.0.0
+git+https://github.com/ChaoningZhang/MobileSAM.git
+opencv-python>=4.8.0
+pillow>=10.0.0
+# ROS dependencies
+empy
+catkin_pkg
+rospkg
+pyyaml
+
+# Model Download URLs:
+# SAM-HQ model: https://huggingface.co/lkeab/hq-sam/resolve/main/sam_hq_vit_b.pth
+# YOLOv8 models: https://github.com/ultralytics/assets/releases/download/v0.0.0/yolov8n.pt

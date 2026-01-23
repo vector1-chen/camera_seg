@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>camera_seg</name>
+  <version>1.0.0</version>
+  <description>
+    Real-time 3D instance segmentation ROS node using YOLOv8 and MobileSAM.
+    Performs 2D detection, instance segmentation, and back-projects to 3D point clouds.
+  </description>
+
+  <maintainer email="haojiechen1234@gmail.com">haojiechen</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <build_depend>cv_bridge</build_depend>
+  <build_depend>message_filters</build_depend>
+  <build_depend>image_transport</build_depend>
+
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>message_filters</exec_depend>
+  <exec_depend>image_transport</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+
+  <export>
+  </export>
+</package>

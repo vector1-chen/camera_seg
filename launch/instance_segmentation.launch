@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- Instance Segmentation Node Launch File -->
+
+    <!-- Model paths -->
+    <arg name="yolo_model_path" default="$(find camera_seg)/model/yolov8m.pt"/> <!-- yolov8n.pt, yolov8s.pt, yolov8m.pt -->
+    <arg name="sam_model_name" default="mobile_sam"/>  <!-- mobile_sam, sam_hq -->
+    <arg name="sam_model_type" default="vit_t"/>  <!-- vit_t for MobileSAM, vit_b/vit_l/vit_h for SAM-HQ/SAM -->
+    <!-- SAM model path auto-generated based on model_name and model_type -->
+    <arg name="sam_model_path" default="$(eval '$(find camera_seg)/model/' + arg('sam_model_name') + ('.pt' if arg('sam_model_name') == 'mobile_sam' else  '_' + arg('sam_model_type') + '.pth'))"/>
+
+    <!-- Detection thresholds -->
+    <arg name="confidence_threshold" default="0.4"/>
+    <arg name="nms_threshold" default="0.5"/>
+
+    <!-- Depth parameters -->
+    <arg name="depth_scale" default="0.001"/>
+    <arg name="min_depth" default="0.1"/>
+    <arg name="max_depth" default="20.0"/>
+
+    <!-- Topic names -->
+    <arg name="color_topic" default="/camera/color/image_raw"/>
+    <arg name="depth_topic" default="/camera/aligned_depth_to_color/image_raw"/>
+    <arg name="camera_info_topic" default="/camera/color/camera_info"/>
+    <arg name="output_topic" default="/segmented_pointcloud"/>
+
+    <!-- Visualization -->
+    <arg name="enable_visualization" default="true"/>
+    <arg name="mask_alpha" default="0.5"/>
+    <arg name="viz_image_topic" default="/segmentation_viz/image"/>
+    <arg name="viz_pc_topic" default="/segmentation_viz/pointcloud"/>
+
+    <!-- RViz -->
+    <arg name="rviz" default="true"/>
+    <arg name="rviz_config" default="$(find camera_seg)/rviz/segmentation.rviz"/>
+
+    <!-- Processing -->
+    <arg name="device" default="cuda"/>
+    <arg name="queue_size" default="1"/>
+
+    <node name="instance_segmentation_node" pkg="camera_seg" type="seg_node.py" output="screen">
+        <!-- Model paths -->
+        <param name="yolo_model_path" value="$(arg yolo_model_path)"/>
+        <param name="sam_model_path" value="$(arg sam_model_path)"/>
+        <param name="sam_model_name" value="$(arg sam_model_name)"/>
+        <param name="sam_model_type" value="$(arg sam_model_type)"/>
+
+        <!-- Detection thresholds -->
+        <param name="confidence_threshold" value="$(arg confidence_threshold)"/>
+        <param name="nms_threshold" value="$(arg nms_threshold)"/>
+
+        <!-- Depth parameters -->
+        <param name="depth_scale" value="$(arg depth_scale)"/>
+        <param name="min_depth" value="$(arg min_depth)"/>
+        <param name="max_depth" value="$(arg max_depth)"/>
+
+        <!-- Topic names -->
+        <param name="color_topic" value="$(arg color_topic)"/>
+        <param name="depth_topic" value="$(arg depth_topic)"/>
+        <param name="camera_info_topic" value="$(arg camera_info_topic)"/>
+        <param name="output_topic" value="$(arg output_topic)"/>
+
+        <!-- Processing -->
+        <param name="device" value="$(arg device)"/>
+        <param name="queue_size" value="$(arg queue_size)"/>
+
+        <!-- Visualization -->
+        <param name="enable_visualization" value="$(arg enable_visualization)"/>
+        <param name="mask_alpha" value="$(arg mask_alpha)"/>
+        <param name="viz_image_topic" value="$(arg viz_image_topic)"/>
+        <param name="viz_pc_topic" value="$(arg viz_pc_topic)"/>
+    </node>
+
+    <!-- RViz -->
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rviz_config)" if="$(arg rviz)"/>
+</launch>
