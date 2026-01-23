@@ -11,11 +11,11 @@
 
     <!-- Detection thresholds -->
     <arg name="confidence_threshold" default="0.4"/>
-    <arg name="nms_threshold" default="0.5"/>
+    <arg name="nms_threshold" default="0.9"/>
 
     <!-- Depth parameters -->
     <arg name="depth_scale" default="0.001"/>
-    <arg name="min_depth" default="0.1"/>
+    <arg name="min_depth" default="0.05"/>
     <arg name="max_depth" default="20.0"/>
 
     <!-- Topic names -->
